@@ -1,0 +1,1232 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DEXTER — 超级自主智能投资Agent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<!-- ═══════════════════════════════════════════════
+     NAV
+═══════════════════════════════════════════════ -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="nav-logo" href="#">
+      <span class="logo-icon">⬡</span>
+      <span class="logo-text">DEXTER</span>
+      <span class="logo-badge">AI</span>
+    </a>
+    <div class="nav-links">
+      <a href="#features">能力</a>
+      <a href="#trading">自主交易</a>
+      <a href="#brain">Agent大脑</a>
+      <a href="#dashboard">仪表盘</a>
+      <a href="#demo">演示</a>
+      <a href="#setup">配置</a>
+    </div>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" title="切换主题">
+        <span class="theme-icon">◐</span>
+      </button>
+      <a href="https://github.com/virattt/dexter" target="_blank" class="btn-ghost">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        GitHub
+      </a>
+      <a href="#setup" class="btn-primary">立即部署</a>
+    </div>
+    <button class="nav-mobile-toggle" id="mobileToggle">☰</button>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════
+     HERO
+═══════════════════════════════════════════════ -->
+<section class="hero" id="home">
+  <canvas id="heroCanvas"></canvas>
+  <div class="hero-ticker" id="marketTicker">
+    <div class="ticker-track" id="tickerTrack"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="badge-dot"></span>
+      <span>自主运行中 · 实时分析市场</span>
+    </div>
+    <h1 class="hero-title">
+      <span class="title-line">超级智能</span>
+      <span class="title-line gradient-text">自主投资Agent</span>
+    </h1>
+    <p class="hero-desc">
+      Dexter 是一个完全自主的金融研究智能体，能够独立制定研究计划、调用实时市场数据、
+      执行DCF估值、阅读SEC文件、筛选股票——无需人工干预，从问题到答案，自动完成。
+    </p>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num" data-count="26">0</span>
+        <span class="stat-label">金融/交易工具</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-num" data-count="6">0</span>
+        <span class="stat-label">AI模型提供商</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-num" data-count="10">0</span>
+        <span class="stat-label">最大迭代步数</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-item">
+        <span class="stat-num">∞</span>
+        <span class="stat-label">分析深度</span>
+      </div>
+    </div>
+    <div class="hero-cta">
+      <a href="#demo" class="btn-primary btn-lg">
+        <span>体验Agent</span>
+        <span class="btn-arrow">→</span>
+      </a>
+      <a href="#brain" class="btn-outline btn-lg">
+        <span>了解原理</span>
+      </a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="agent-terminal">
+      <div class="terminal-header">
+        <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+        <span class="terminal-title">dexter — research agent</span>
+      </div>
+      <div class="terminal-body" id="heroTerminal">
+        <div class="term-line"><span class="term-prompt">$</span> bun start</div>
+        <div class="term-line dim">Dexter v2026.3.25 — Financial Research Agent</div>
+        <div class="term-line dim">Memory: loaded · Tools: 16 active</div>
+        <div class="term-line"></div>
+        <div class="term-line"><span class="term-user">You</span> NVDA의 내재가치를 분석해줘</div>
+        <div class="term-line"></div>
+        <div class="term-thinking" id="termThinking"></div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span>向下探索</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     FEATURES
+═══════════════════════════════════════════════ -->
+<section class="features" id="features">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">核心能力</div>
+      <h2 class="section-title">不只是搜索，而是<span class="gradient-text">深度研究</span></h2>
+      <p class="section-desc">Dexter 将复杂金融问题分解为结构化研究计划，利用实时数据自动执行每一步</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card feature-large" data-aos="fade-up">
+        <div class="feature-icon-wrap">
+          <div class="feature-icon">🧠</div>
+        </div>
+        <h3>自主任务规划</h3>
+        <p>接收复杂问题后，Agent 自动分解为可执行的子任务，制定研究路径，并按最优顺序逐步执行，无需人工介入。</p>
+        <div class="feature-demo">
+          <div class="demo-step active">① 解析意图</div>
+          <div class="demo-arrow">→</div>
+          <div class="demo-step">② 规划工具链</div>
+          <div class="demo-arrow">→</div>
+          <div class="demo-step">③ 并行执行</div>
+          <div class="demo-arrow">→</div>
+          <div class="demo-step">④ 自我验证</div>
+        </div>
+      </div>
+      <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+        <div class="feature-icon">📊</div>
+        <h3>实时金融数据</h3>
+        <p>接入 Financial Datasets API，获取股票价格、财务报表、关键指标、内幕交易等机构级数据。</p>
+        <ul class="feature-list">
+          <li>收入表 / 资产负债表 / 现金流</li>
+          <li>市盈率、市净率、ROE等关键指标</li>
+          <li>分析师预测 & 盈利报告</li>
+          <li>内幕交易 & 持仓变化</li>
+        </ul>
+      </div>
+      <div class="feature-card" data-aos="fade-up" data-aos-delay="150">
+        <div class="feature-icon">📋</div>
+        <h3>SEC文件深度阅读</h3>
+        <p>自动读取并解析 10-K、10-Q、8-K 等 SEC 文件，从年报中提取关键风险、竞争动态和管理层指引。</p>
+        <div class="filing-tags">
+          <span class="tag">10-K 年报</span>
+          <span class="tag">10-Q 季报</span>
+          <span class="tag">8-K 临时报告</span>
+        </div>
+      </div>
+      <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+        <div class="feature-icon">💰</div>
+        <h3>DCF内在价值估算</h3>
+        <p>内置 DCF 估值技能，从数据采集→自由现金流预测→WACC计算→敏感性分析，全程自动完成。</p>
+        <div class="dcf-mini">
+          <div class="dcf-row"><span>FCF增长率</span><span class="val green">+12.4%</span></div>
+          <div class="dcf-row"><span>WACC</span><span class="val">9.2%</span></div>
+          <div class="dcf-row"><span>内在价值</span><span class="val highlight">$847.3</span></div>
+        </div>
+      </div>
+      <div class="feature-card" data-aos="fade-up" data-aos-delay="250">
+        <div class="feature-icon">🔍</div>
+        <h3>智能股票筛选</h3>
+        <p>用自然语言描述筛选条件，Agent 自动转换为量化标准，从数千只股票中筛选符合价值投资标准的标的。</p>
+        <div class="screen-example">
+          <div class="screen-query">"PE低于15且ROE高于20%的科技股"</div>
+          <div class="screen-arrow">↓ 自动执行</div>
+          <div class="screen-results">找到 23 只候选标的</div>
+        </div>
+      </div>
+      <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
+        <div class="feature-icon">🌐</div>
+        <h3>全网信息整合</h3>
+        <p>通过 Exa / Tavily / Playwright，获取最新市场新闻、分析师报告、公司公告，与财务数据交叉验证。</p>
+        <div class="source-icons">
+          <span class="source-tag">Exa Search</span>
+          <span class="source-tag">Tavily</span>
+          <span class="source-tag">Playwright</span>
+          <span class="source-tag">X/Twitter</span>
+        </div>
+      </div>
+      <div class="feature-card" data-aos="fade-up" data-aos-delay="350">
+        <div class="feature-icon">🧬</div>
+        <h3>持久化记忆系统</h3>
+        <p>基于向量嵌入的长期记忆，记住用户的投资偏好、风险承受度、持仓历史，每次对话都更了解你。</p>
+        <div class="memory-tags">
+          <span class="mem-tag">风险偏好 · 中低</span>
+          <span class="mem-tag">持仓: AAPL NVDA</span>
+          <span class="mem-tag">价值投资导向</span>
+        </div>
+      </div>
+      <div class="feature-card" data-aos="fade-up" data-aos-delay="400">
+        <div class="feature-icon">📱</div>
+        <h3>WhatsApp随身助手</h3>
+        <p>通过 WhatsApp 网关直接与 Dexter 对话，随时随地获取市场洞察，无需打开终端。</p>
+        <div class="wa-preview">
+          <div class="wa-msg user">AAPL今天怎么了？</div>
+          <div class="wa-msg bot">Apple 收盘上涨 2.3%，因为...</div>
+        </div>
+      </div>
+      <div class="feature-card" data-aos="fade-up" data-aos-delay="450">
+        <div class="feature-icon">⏱️</div>
+        <h3>定时心跳监控</h3>
+        <p>配置 Heartbeat 清单，Agent 按计划自动检查你关注的股票、触发条件，主动推送重要变化。</p>
+        <div class="cron-preview">
+          <code>FREQ=DAILY;BYHOUR=9;BYMINUTE=0</code>
+          <p class="cron-desc">每日开盘前自动运行</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     AUTONOMOUS TRADING
+═══════════════════════════════════════════════ -->
+<section class="trading-section" id="trading">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">全自主交易</div>
+      <h2 class="section-title">从分析到<span class="gradient-text">自动下单</span>，零等待</h2>
+      <p class="section-desc">接入 Alpaca 纸交易 API，Dexter 自主完成研究 → 估值 → 决策 → 执行全流程</p>
+    </div>
+
+    <!-- Trading Flow -->
+    <div class="trading-flow" data-aos="fade-up">
+      <div class="flow-step">
+        <div class="flow-icon">📡</div>
+        <div class="flow-label">市场扫描</div>
+        <div class="flow-desc">定时心跳扫描机会</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-icon">🔬</div>
+        <div class="flow-label">深度分析</div>
+        <div class="flow-desc">DCF + 基本面 + 新闻</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-icon">🛡️</div>
+        <div class="flow-label">风险检查</div>
+        <div class="flow-desc">仓位/损失/限额验证</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-icon">⚡</div>
+        <div class="flow-label">自动下单</div>
+        <div class="flow-desc">市价单 + 止损单同时提交</div>
+      </div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">
+        <div class="flow-icon">📋</div>
+        <div class="flow-label">日志记录</div>
+        <div class="flow-desc">完整交易流水存档</div>
+      </div>
+    </div>
+
+    <!-- Risk Dashboard -->
+    <div class="trading-grid" data-aos="fade-up" data-aos-delay="100">
+      <div class="trading-card trading-risk">
+        <h3>🛡️ 风险管理规则</h3>
+        <div class="risk-rules">
+          <div class="risk-rule">
+            <span class="risk-label">单笔仓位上限</span>
+            <div class="risk-bar"><div class="risk-fill" style="width:5%"></div></div>
+            <span class="risk-val">5% 组合价值</span>
+          </div>
+          <div class="risk-rule">
+            <span class="risk-label">日损失熔断</span>
+            <div class="risk-bar"><div class="risk-fill danger" style="width:2%"></div></div>
+            <span class="risk-val">-2% 停止交易</span>
+          </div>
+          <div class="risk-rule">
+            <span class="risk-label">总损失熔断</span>
+            <div class="risk-bar"><div class="risk-fill danger" style="width:10%"></div></div>
+            <span class="risk-val">-10% 全停机</span>
+          </div>
+          <div class="risk-rule">
+            <span class="risk-label">最大持仓数</span>
+            <div class="risk-bar"><div class="risk-fill" style="width:70%"></div></div>
+            <span class="risk-val">10 个仓位</span>
+          </div>
+          <div class="risk-rule">
+            <span class="risk-label">默认止损</span>
+            <div class="risk-bar"><div class="risk-fill warning" style="width:5%"></div></div>
+            <span class="risk-val">-5% 自动止损</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Account Status -->
+      <div class="trading-card trading-account">
+        <h3>📊 账户状态（模拟）</h3>
+        <div class="account-stats">
+          <div class="account-row">
+            <span class="account-label">模式</span>
+            <span class="account-badge paper">🟡 PAPER</span>
+          </div>
+          <div class="account-row">
+            <span class="account-label">Equity</span>
+            <span class="account-val">$50,000.00</span>
+          </div>
+          <div class="account-row">
+            <span class="account-label">Cash</span>
+            <span class="account-val">$32,450.00</span>
+          </div>
+          <div class="account-row">
+            <span class="account-label">Buying Power</span>
+            <span class="account-val highlight">$64,900.00</span>
+          </div>
+          <div class="account-row">
+            <span class="account-label">Open Positions</span>
+            <span class="account-val">3 / 10</span>
+          </div>
+          <div class="account-row">
+            <span class="account-label">Today's P&L</span>
+            <span class="account-val green">+$187.32 (+0.37%)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Portfolio Positions -->
+      <div class="trading-card trading-positions">
+        <h3>💼 当前持仓</h3>
+        <div class="position-list">
+          <div class="position-row">
+            <div class="pos-sym">
+              <strong>AAPL</strong>
+              <span class="pos-qty">10 股</span>
+            </div>
+            <div class="pos-price">
+              <span class="pos-entry">$189.00</span>
+              <span class="pos-current">$191.45</span>
+            </div>
+            <div class="pos-pnl green">+$24.50 (+1.30%)</div>
+          </div>
+          <div class="position-row">
+            <div class="pos-sym">
+              <strong>NVDA</strong>
+              <span class="pos-qty">5 股</span>
+            </div>
+            <div class="pos-price">
+              <span class="pos-entry">$850.00</span>
+              <span class="pos-current">$873.20</span>
+            </div>
+            <div class="pos-pnl green">+$116.00 (+2.73%)</div>
+          </div>
+          <div class="position-row">
+            <div class="pos-sym">
+              <strong>META</strong>
+              <span class="pos-qty">8 股</span>
+            </div>
+            <div class="pos-price">
+              <span class="pos-entry">$505.00</span>
+              <span class="pos-current">$498.30</span>
+            </div>
+            <div class="pos-pnl red">-$53.60 (-1.33%)</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trade Log -->
+      <div class="trading-card trading-log">
+        <h3>📜 交易日志</h3>
+        <div class="log-list">
+          <div class="log-entry">
+            <span class="log-time">14:32</span>
+            <span class="log-action buy">BUY</span>
+            <span class="log-sym">NVDA × 5 @ $850.00</span>
+            <span class="log-tag">市价单</span>
+          </div>
+          <div class="log-entry">
+            <span class="log-time">14:32</span>
+            <span class="log-action bracket">STP</span>
+            <span class="log-sym">NVDA stop @ $807.50</span>
+            <span class="log-tag">止损单</span>
+          </div>
+          <div class="log-entry">
+            <span class="log-time">14:32</span>
+            <span class="log-action bracket">TKP</span>
+            <span class="log-sym">NVDA limit @ $1,020.00</span>
+            <span class="log-tag">止盈单</span>
+          </div>
+          <div class="log-entry">
+            <span class="log-time">10:15</span>
+            <span class="log-action sell">SELL</span>
+            <span class="log-sym">TSLA × 12 @ $245.80</span>
+            <span class="log-tag">手动平仓</span>
+          </div>
+          <div class="log-entry">
+            <span class="log-time">09:00</span>
+            <span class="log-action scan">SCAN</span>
+            <span class="log-sym">每日心跳启动</span>
+            <span class="log-tag">自动</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trading Mode Toggle -->
+    <div class="trading-mode-row" data-aos="fade-up" data-aos-delay="200">
+      <div class="mode-card">
+        <div class="mode-header">
+          <h3>⚙️ 交易模式</h3>
+          <div class="mode-toggle-group">
+            <button class="mode-btn active" id="modePaper">纸交易</button>
+            <button class="mode-btn" id="modeLive">真实资金</button>
+            <button class="mode-btn" id="modeOff">关闭</button>
+          </div>
+        </div>
+        <div class="mode-content" id="modeContent">
+          <div class="mode-info paper active">
+            <div class="mode-badge">🟡 PAPER TRADING</div>
+            <p>模拟市场环境，使用虚拟资金。所有交易经过完整流程但不消耗真实资本。<strong>推荐用于验证策略。</strong></p>
+            <div class="mode-status">
+              <span class="status-dot green"></span>
+              <span>API 已连接 · Alpaca Paper</span>
+            </div>
+          </div>
+          <div class="mode-info live">
+            <div class="mode-badge red">🔴 LIVE TRADING</div>
+            <p>使用真实资金交易。 所有盈亏均为实际盈亏。<strong>需具备相关资质并自担风险。</strong></p>
+          </div>
+          <div class="mode-info off">
+            <div class="mode-badge">⚪ RECOMMENDATION ONLY</div>
+            <p>Dexter 提供分析和建议，但所有下单操作需要您手动确认。适合学习和跟单。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Auto-Trade Decision Sim -->
+    <div class="decision-card" data-aos="fade-up" data-aos-delay="300">
+      <h3>🧠 自主决策模拟</h3>
+      <p class="decision-desc">点击「触发分析」，观察 Dexter 如何自主完成一次完整交易决策</p>
+      <div class="decision-flow" id="decisionFlow">
+        <div class="df-step" id="df-1">
+          <span class="df-icon">📡</span>
+          <span class="df-text">扫描市场 → 发现 NVDA 突破</span>
+          <span class="df-status pending">待执行</span>
+        </div>
+        <div class="df-step" id="df-2">
+          <span class="df-icon">📊</span>
+          <span class="df-text">获取财务数据 + DCF 估值</span>
+          <span class="df-status pending">待执行</span>
+        </div>
+        <div class="df-step" id="df-3">
+          <span class="df-icon">🔬</span>
+          <span class="df-text">基本面分析：P/E、增长率、竞争格局</span>
+          <span class="df-status pending">待执行</span>
+        </div>
+        <div class="df-step" id="df-4">
+          <span class="df-icon">✅</span>
+          <span class="df-text">决策：买入，置信度 82%</span>
+          <span class="df-status pending">待执行</span>
+        </div>
+        <div class="df-step" id="df-5">
+          <span class="df-icon">🛡️</span>
+          <span class="df-text">风险检查：仓位 4.5% ✓ 现金充足 ✓</span>
+          <span class="df-status pending">待执行</span>
+        </div>
+        <div class="df-step" id="df-6">
+          <span class="df-icon">⚡</span>
+          <span class="df-text">下单：BUY NVDA × 5 @ market + 止损 -5%</span>
+          <span class="df-status pending">待执行</span>
+        </div>
+      </div>
+      <button class="btn-primary" id="runDecisionBtn">⚡ 触发自主决策</button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     AGENT BRAIN VISUALIZATION
+═══════════════════════════════════════════════ -->
+<section class="brain-section" id="brain">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">推理引擎</div>
+      <h2 class="section-title">Agent<span class="gradient-text">大脑</span>工作原理</h2>
+      <p class="section-desc">从接收问题到给出答案，Dexter 的每一步推理都透明可见</p>
+    </div>
+    <div class="brain-layout">
+      <div class="brain-flow">
+        <div class="flow-node node-input" id="flowInput">
+          <div class="node-icon">💬</div>
+          <div class="node-label">用户问题</div>
+          <div class="node-desc">分析NVDA内在价值</div>
+        </div>
+        <div class="flow-connector">
+          <div class="connector-line animated"></div>
+          <div class="connector-dot"></div>
+        </div>
+        <div class="flow-node node-planner" id="flowPlanner">
+          <div class="node-icon">🎯</div>
+          <div class="node-label">规划器</div>
+          <div class="node-desc">分解任务 · 排序步骤</div>
+        </div>
+        <div class="flow-branches">
+          <div class="branch-line"></div>
+          <div class="branch-nodes">
+            <div class="flow-node node-tool" data-tool="financials">
+              <div class="tool-icon">📊</div>
+              <div class="tool-name">get_financials</div>
+            </div>
+            <div class="flow-node node-tool" data-tool="market">
+              <div class="tool-icon">📈</div>
+              <div class="tool-name">get_market_data</div>
+            </div>
+            <div class="flow-node node-tool" data-tool="filings">
+              <div class="tool-icon">📋</div>
+              <div class="tool-name">read_filings</div>
+            </div>
+            <div class="flow-node node-tool" data-tool="skill">
+              <div class="tool-icon">💰</div>
+              <div class="tool-name">skill:dcf</div>
+            </div>
+            <div class="flow-node node-tool" data-tool="web">
+              <div class="tool-icon">🌐</div>
+              <div class="tool-name">web_search</div>
+            </div>
+          </div>
+          <div class="branch-line"></div>
+        </div>
+        <div class="flow-node node-reflect" id="flowReflect">
+          <div class="node-icon">🔄</div>
+          <div class="node-label">自我反思</div>
+          <div class="node-desc">验证结果 · 检测异常</div>
+        </div>
+        <div class="flow-connector">
+          <div class="connector-line animated"></div>
+          <div class="connector-dot"></div>
+        </div>
+        <div class="flow-node node-output" id="flowOutput">
+          <div class="node-icon">✅</div>
+          <div class="node-label">最终答案</div>
+          <div class="node-desc">数据驱动 · 有理有据</div>
+        </div>
+      </div>
+      <div class="brain-scratchpad">
+        <div class="scratchpad-header">
+          <span class="sp-dot green"></span>
+          <span>Scratchpad — 实时推理过程</span>
+          <span class="sp-badge">LIVE</span>
+        </div>
+        <div class="scratchpad-body" id="scratchpadBody">
+          <div class="sp-entry thinking">
+            <span class="sp-type">🤔 thinking</span>
+            <p>用户想了解NVDA的内在价值。我应该先获取现金流历史数据，然后运行DCF估值技能...</p>
+          </div>
+          <div class="sp-entry tool-start">
+            <span class="sp-type">⚡ tool_start</span>
+            <code>get_financials("NVDA annual cash flow last 5 years")</code>
+          </div>
+          <div class="sp-entry tool-result">
+            <span class="sp-type">✅ tool_result</span>
+            <p>获取到5年FCF数据: $4.7B → $6.2B → $8.1B → $14.9B → $27.4B</p>
+          </div>
+          <div class="sp-entry thinking">
+            <span class="sp-type">🤔 thinking</span>
+            <p>FCF CAGR约55%，异常高。需要对增长率做保守假设，上限设为15%...</p>
+          </div>
+          <div class="sp-entry tool-start">
+            <span class="sp-type">⚡ tool_start</span>
+            <code>skill("dcf-valuation", ticker="NVDA")</code>
+          </div>
+          <div class="sp-entry tool-result">
+            <span class="sp-type">✅ tool_result</span>
+            <p>DCF分析完成。WACC=9.8%, 保守增长12%, 公平价值=$892/股</p>
+          </div>
+          <div class="sp-entry answer">
+            <span class="sp-type">💬 answer</span>
+            <p>基于DCF分析，NVDA内在价值约$892，当前价格$875，接近公平价值...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     MARKET DASHBOARD
+═══════════════════════════════════════════════ -->
+<section class="dashboard-section" id="dashboard">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">市场仪表盘</div>
+      <h2 class="section-title">实时市场<span class="gradient-text">数据洞察</span></h2>
+      <p class="section-desc">Dexter 整合的数据维度——从价格到估值，一览无遗</p>
+    </div>
+    <div class="dashboard-grid">
+      <!-- Portfolio Overview -->
+      <div class="dash-card dash-wide">
+        <div class="dash-header">
+          <span class="dash-title">投资组合概览</span>
+          <span class="dash-badge live">● LIVE</span>
+        </div>
+        <div class="portfolio-grid">
+          <div class="port-item" data-ticker="AAPL" data-change="2.3">
+            <div class="port-ticker">AAPL</div>
+            <div class="port-price">$189.30</div>
+            <div class="port-change up">+2.3%</div>
+            <div class="port-bar"><div class="port-fill" style="width:72%"></div></div>
+          </div>
+          <div class="port-item" data-ticker="NVDA" data-change="1.8">
+            <div class="port-ticker">NVDA</div>
+            <div class="port-price">$875.40</div>
+            <div class="port-change up">+1.8%</div>
+            <div class="port-bar"><div class="port-fill" style="width:88%"></div></div>
+          </div>
+          <div class="port-item" data-ticker="MSFT" data-change="-0.5">
+            <div class="port-ticker">MSFT</div>
+            <div class="port-price">$415.20</div>
+            <div class="port-change down">-0.5%</div>
+            <div class="port-bar"><div class="port-fill down" style="width:60%"></div></div>
+          </div>
+          <div class="port-item" data-ticker="GOOG" data-change="3.1">
+            <div class="port-ticker">GOOG</div>
+            <div class="port-price">$178.50</div>
+            <div class="port-change up">+3.1%</div>
+            <div class="port-bar"><div class="port-fill" style="width:55%"></div></div>
+          </div>
+          <div class="port-item" data-ticker="BTC" data-change="4.2">
+            <div class="port-ticker">BTC</div>
+            <div class="port-price">$97,420</div>
+            <div class="port-change up">+4.2%</div>
+            <div class="port-bar"><div class="port-fill crypto" style="width:95%"></div></div>
+          </div>
+          <div class="port-item" data-ticker="ETH" data-change="-1.2">
+            <div class="port-ticker">ETH</div>
+            <div class="port-price">$3,840</div>
+            <div class="port-change down">-1.2%</div>
+            <div class="port-bar"><div class="port-fill down" style="width:42%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DCF Gauge -->
+      <div class="dash-card">
+        <div class="dash-header">
+          <span class="dash-title">DCF估值仪表</span>
+          <select class="dash-select" id="dcfTicker">
+            <option>NVDA</option><option>AAPL</option><option>MSFT</option>
+          </select>
+        </div>
+        <div class="gauge-wrap">
+          <canvas id="gaugeCanvas" width="200" height="120"></canvas>
+          <div class="gauge-label">
+            <div class="gauge-value">+2.0%</div>
+            <div class="gauge-desc">相对公允价值</div>
+          </div>
+        </div>
+        <div class="dcf-details">
+          <div class="dcf-row-item"><span>内在价值</span><span class="val">$892</span></div>
+          <div class="dcf-row-item"><span>当前价格</span><span class="val">$875</span></div>
+          <div class="dcf-row-item"><span>安全边际</span><span class="val orange">低</span></div>
+          <div class="dcf-row-item"><span>WACC</span><span class="val">9.8%</span></div>
+        </div>
+      </div>
+
+      <!-- Mini Chart -->
+      <div class="dash-card">
+        <div class="dash-header">
+          <span class="dash-title">价格走势</span>
+          <div class="period-tabs">
+            <span class="ptab active">1M</span>
+            <span class="ptab">3M</span>
+            <span class="ptab">1Y</span>
+          </div>
+        </div>
+        <canvas id="priceChart" width="300" height="160"></canvas>
+        <div class="chart-footer">
+          <span class="chart-ticker">NVDA</span>
+          <span class="chart-change up">+68.2% YTD</span>
+        </div>
+      </div>
+
+      <!-- Key Metrics -->
+      <div class="dash-card dash-metrics">
+        <div class="dash-header">
+          <span class="dash-title">关键财务指标 — NVDA</span>
+        </div>
+        <div class="metrics-grid">
+          <div class="metric-cell">
+            <span class="m-label">市盈率</span>
+            <span class="m-value">48.2x</span>
+            <span class="m-vs">行业: 35x</span>
+          </div>
+          <div class="metric-cell">
+            <span class="m-label">营收增速</span>
+            <span class="m-value green">+122%</span>
+            <span class="m-vs">YoY</span>
+          </div>
+          <div class="metric-cell">
+            <span class="m-label">净利润率</span>
+            <span class="m-value">55.0%</span>
+            <span class="m-vs">行业: 22%</span>
+          </div>
+          <div class="metric-cell">
+            <span class="m-label">FCF收益率</span>
+            <span class="m-value">1.8%</span>
+            <span class="m-vs">偏低</span>
+          </div>
+          <div class="metric-cell">
+            <span class="m-label">ROE</span>
+            <span class="m-value green">123%</span>
+            <span class="m-vs">极优</span>
+          </div>
+          <div class="metric-cell">
+            <span class="m-label">负债/权益</span>
+            <span class="m-value">0.42</span>
+            <span class="m-vs">健康</span>
+          </div>
+          <div class="metric-cell">
+            <span class="m-label">市销率</span>
+            <span class="m-value">25.4x</span>
+            <span class="m-vs">偏高</span>
+          </div>
+          <div class="metric-cell">
+            <span class="m-label">ROIC</span>
+            <span class="m-value green">87%</span>
+            <span class="m-vs">卓越</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sensitivity Matrix -->
+      <div class="dash-card dash-wide">
+        <div class="dash-header">
+          <span class="dash-title">DCF敏感性分析矩阵 — NVDA</span>
+          <span class="dash-hint">内在价值 ($/股)</span>
+        </div>
+        <div class="matrix-wrap">
+          <table class="sens-matrix">
+            <thead>
+              <tr>
+                <th>WACC \\ 终值增长</th>
+                <th class="highlight-col">2.0%</th>
+                <th class="highlight-col active-col">2.5%</th>
+                <th class="highlight-col">3.0%</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="row-header">8.8% (低)</td>
+                <td class="cell-high">$962</td>
+                <td class="cell-high active-cell">$1,024</td>
+                <td class="cell-high">$1,108</td>
+              </tr>
+              <tr>
+                <td class="row-header active-row">9.8% (基准)</td>
+                <td class="cell-mid">$847</td>
+                <td class="cell-mid active-cell">$892</td>
+                <td class="cell-mid">$948</td>
+              </tr>
+              <tr>
+                <td class="row-header">10.8% (高)</td>
+                <td class="cell-low">$748</td>
+                <td class="cell-low active-cell">$784</td>
+                <td class="cell-low">$826</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="matrix-note">当前价格 $875 · 基准内在价值 $892 · 溢价 2.0% · 安全边际偏低</div>
+      </div>
+
+      <!-- Screener Results -->
+      <div class="dash-card">
+        <div class="dash-header">
+          <span class="dash-title">智能筛选结果</span>
+          <span class="screen-query-badge">PE&lt;15 · ROE&gt;20%</span>
+        </div>
+        <div class="screener-list">
+          <div class="screener-item">
+            <div class="sc-info">
+              <span class="sc-ticker">BRK.B</span>
+              <span class="sc-name">Berkshire Hathaway</span>
+            </div>
+            <div class="sc-metrics">
+              <span class="sc-pe">PE 12.4x</span>
+              <span class="sc-roe green">ROE 24%</span>
+            </div>
+          </div>
+          <div class="screener-item">
+            <div class="sc-info">
+              <span class="sc-ticker">JPM</span>
+              <span class="sc-name">JPMorgan Chase</span>
+            </div>
+            <div class="sc-metrics">
+              <span class="sc-pe">PE 11.8x</span>
+              <span class="sc-roe green">ROE 18%</span>
+            </div>
+          </div>
+          <div class="screener-item">
+            <div class="sc-info">
+              <span class="sc-ticker">BAC</span>
+              <span class="sc-name">Bank of America</span>
+            </div>
+            <div class="sc-metrics">
+              <span class="sc-pe">PE 13.2x</span>
+              <span class="sc-roe green">ROE 21%</span>
+            </div>
+          </div>
+          <div class="screener-item">
+            <div class="sc-info">
+              <span class="sc-ticker">V</span>
+              <span class="sc-name">Visa Inc</span>
+            </div>
+            <div class="sc-metrics">
+              <span class="sc-pe">PE 14.6x</span>
+              <span class="sc-roe green">ROE 52%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Insider Trades -->
+      <div class="dash-card">
+        <div class="dash-header">
+          <span class="dash-title">内幕交易监控</span>
+          <span class="sp-badge live">● 实时</span>
+        </div>
+        <div class="insider-list">
+          <div class="insider-item">
+            <div class="ins-action buy">买入</div>
+            <div class="ins-info">
+              <span class="ins-ticker">NVDA</span>
+              <span class="ins-who">Jensen Huang</span>
+            </div>
+            <div class="ins-amount">+$2.4M</div>
+          </div>
+          <div class="insider-item">
+            <div class="ins-action sell">卖出</div>
+            <div class="ins-info">
+              <span class="ins-ticker">MSFT</span>
+              <span class="ins-who">Satya Nadella</span>
+            </div>
+            <div class="ins-amount">-$8.1M</div>
+          </div>
+          <div class="insider-item">
+            <div class="ins-action buy">买入</div>
+            <div class="ins-info">
+              <span class="ins-ticker">AAPL</span>
+              <span class="ins-who">Tim Cook</span>
+            </div>
+            <div class="ins-amount">+$1.2M</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     INTERACTIVE DEMO
+═══════════════════════════════════════════════ -->
+<section class="demo-section" id="demo">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">交互演示</div>
+      <h2 class="section-title">与<span class="gradient-text">Dexter</span>对话</h2>
+      <p class="section-desc">点击预设问题，观看Agent自主研究的全过程</p>
+    </div>
+    <div class="demo-layout">
+      <div class="demo-queries">
+        <div class="dq-title">示例问题</div>
+        <div class="query-btn active" data-query="0">🔍 AAPL的内在价值是多少？</div>
+        <div class="query-btn" data-query="1">📊 比较MSFT和GOOG的盈利能力</div>
+        <div class="query-btn" data-query="2">💹 PE低于15且ROE高于20%的股票</div>
+        <div class="query-btn" data-query="3">📋 NVDA最新10-K的主要风险</div>
+        <div class="query-btn" data-query="4">🌍 AI芯片行业的竞争格局分析</div>
+        <div class="dq-title" style="margin-top:16px">工具调用追踪</div>
+        <div class="tool-tracker" id="toolTracker">
+          <div class="tt-item" id="tt-financials"><span class="tt-icon">📊</span> get_financials</div>
+          <div class="tt-item" id="tt-market"><span class="tt-icon">📈</span> get_market_data</div>
+          <div class="tt-item" id="tt-filings"><span class="tt-icon">📋</span> read_filings</div>
+          <div class="tt-item" id="tt-skill"><span class="tt-icon">💰</span> skill:dcf</div>
+          <div class="tt-item" id="tt-screen"><span class="tt-icon">🔎</span> stock_screener</div>
+          <div class="tt-item" id="tt-web"><span class="tt-icon">🌐</span> web_search</div>
+          <div class="tt-item" id="tt-memory"><span class="tt-icon">🧬</span> memory_search</div>
+        </div>
+      </div>
+      <div class="demo-terminal">
+        <div class="dt-header">
+          <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+          <span class="dt-title">Dexter Research Agent</span>
+          <span class="dt-iter" id="iterCount">迭代: 0/10</span>
+        </div>
+        <div class="dt-body" id="demoBody">
+          <div class="dt-welcome">
+            <div class="dw-icon">⬡</div>
+            <div class="dw-title">Dexter 已就绪</div>
+            <div class="dw-desc">选择左侧问题，开始自主研究演示</div>
+          </div>
+        </div>
+        <div class="dt-footer">
+          <div class="dt-input-wrap">
+            <input type="text" class="dt-input" id="demoInput" placeholder="或输入你的问题..." />
+            <button class="dt-send" id="demoSend">→</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     TECH STACK
+═══════════════════════════════════════════════ -->
+<section class="tech-section" id="tech">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">技术架构</div>
+      <h2 class="section-title">工业级<span class="gradient-text">技术栈</span></h2>
+    </div>
+    <div class="tech-grid">
+      <div class="tech-layer">
+        <div class="layer-label">LLM 提供商</div>
+        <div class="tech-items">
+          <div class="tech-item"><span class="ti-logo openai">⬡</span><span>OpenAI GPT</span></div>
+          <div class="tech-item"><span class="ti-logo anthropic">◈</span><span>Anthropic Claude</span></div>
+          <div class="tech-item"><span class="ti-logo google">◉</span><span>Google Gemini</span></div>
+          <div class="tech-item"><span class="ti-logo xai">✕</span><span>xAI Grok</span></div>
+          <div class="tech-item"><span class="ti-logo ollama">◎</span><span>Ollama 本地</span></div>
+          <div class="tech-item"><span class="ti-logo openrouter">⊕</span><span>OpenRouter</span></div>
+        </div>
+      </div>
+      <div class="tech-layer">
+        <div class="layer-label">Agent 框架</div>
+        <div class="tech-items">
+          <div class="tech-item large"><span class="ti-logo lc">⚡</span><span>LangChain</span></div>
+          <div class="tech-item large"><span class="ti-logo ts">TS</span><span>TypeScript</span></div>
+          <div class="tech-item large"><span class="ti-logo bun">🥟</span><span>Bun Runtime</span></div>
+          <div class="tech-item large"><span class="ti-logo z">Z</span><span>Zod 验证</span></div>
+        </div>
+      </div>
+      <div class="tech-layer">
+        <div class="layer-label">数据源</div>
+        <div class="tech-items">
+          <div class="tech-item"><span>📊</span><span>Financial Datasets</span></div>
+          <div class="tech-item"><span>🔍</span><span>Exa Search</span></div>
+          <div class="tech-item"><span>📰</span><span>Tavily</span></div>
+          <div class="tech-item"><span>🌐</span><span>Playwright</span></div>
+          <div class="tech-item"><span>🐦</span><span>X/Twitter API</span></div>
+          <div class="tech-item"><span>📋</span><span>SEC EDGAR</span></div>
+        </div>
+      </div>
+      <div class="tech-layer">
+        <div class="layer-label">基础设施</div>
+        <div class="tech-items">
+          <div class="tech-item"><span>🗄️</span><span>SQLite 向量库</span></div>
+          <div class="tech-item"><span>🧬</span><span>嵌入式记忆</span></div>
+          <div class="tech-item"><span>📱</span><span>WhatsApp 网关</span></div>
+          <div class="tech-item"><span>⏰</span><span>Cron 调度器</span></div>
+          <div class="tech-item"><span>📊</span><span>LangSmith 追踪</span></div>
+          <div class="tech-item"><span>🎭</span><span>Ink CLI UI</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     SETUP GUIDE
+═══════════════════════════════════════════════ -->
+<section class="setup-section" id="setup">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-tag">快速上手</div>
+      <h2 class="section-title">5分钟<span class="gradient-text">部署</span>Dexter</h2>
+    </div>
+    <div class="setup-layout">
+      <div class="setup-steps">
+        <div class="step-item" data-step="1">
+          <div class="step-num">01</div>
+          <div class="step-content">
+            <h3>安装 Bun 运行时</h3>
+            <div class="code-block">
+              <div class="code-tabs">
+                <span class="ctab active">Windows</span>
+                <span class="ctab">macOS/Linux</span>
+              </div>
+              <pre><code><span class="comment"># Windows PowerShell</span>
+powershell -c "irm bun.sh/install.ps1|iex"
+
+<span class="comment"># 验证安装</span>
+bun --version</code></pre>
+              <button class="copy-btn" data-copy='powershell -c "irm bun.sh/install.ps1|iex"'>复制</button>
+            </div>
+          </div>
+        </div>
+        <div class="step-item" data-step="2">
+          <div class="step-num">02</div>
+          <div class="step-content">
+            <h3>克隆并安装依赖</h3>
+            <div class="code-block">
+              <pre><code>git clone https://github.com/virattt/dexter.git
+cd dexter
+bun install</code></pre>
+              <button class="copy-btn" data-copy="git clone https://github.com/virattt/dexter.git && cd dexter && bun install">复制</button>
+            </div>
+          </div>
+        </div>
+        <div class="step-item" data-step="3">
+          <div class="step-num">03</div>
+          <div class="step-content">
+            <h3>配置 API Keys</h3>
+            <div class="code-block">
+              <pre><code>cp env.example .env
+
+<span class="comment"># 必填: 至少一个LLM提供商</span>
+OPENAI_API_KEY=sk-...
+
+<span class="comment"># 推荐: 机构级金融数据</span>
+FINANCIAL_DATASETS_API_KEY=...
+
+<span class="comment"># 可选: 网络搜索能力</span>
+EXASEARCH_API_KEY=...</code></pre>
+            </div>
+            <div class="free-note">💡 AAPL、NVDA、MSFT 股票数据免费无需API Key</div>
+          </div>
+        </div>
+        <div class="step-item" data-step="4">
+          <div class="step-num">04</div>
+          <div class="step-content">
+            <h3>启动 Dexter</h3>
+            <div class="code-block">
+              <pre><code><span class="comment"># 交互模式</span>
+bun start
+
+<span class="comment"># 开发模式（热重载）</span>
+bun dev
+
+<span class="comment"># WhatsApp 网关</span>
+bun run gateway</code></pre>
+              <button class="copy-btn" data-copy="bun start">复制</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="setup-preview">
+        <div class="sp-terminal">
+          <div class="spt-header">
+            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+            <span>Terminal</span>
+          </div>
+          <div class="spt-body" id="setupTerminal">
+            <div class="spt-line"><span class="spt-prompt">~$</span> bun start</div>
+            <div class="spt-line dim">Loading Dexter v2026.3.25...</div>
+            <div class="spt-line dim">✓ Tools loaded: 16</div>
+            <div class="spt-line dim">✓ Memory initialized</div>
+            <div class="spt-line dim">✓ Skills discovered: DCF, X-Research</div>
+            <div class="spt-line success">━━━ Dexter ready ━━━</div>
+            <div class="spt-line"></div>
+            <div class="spt-line"><span class="spt-prompt">You:</span> What's Apple's current valuation?</div>
+            <div class="spt-line dim">⚡ Running get_financials...</div>
+            <div class="spt-line dim">⚡ Running skill:dcf...</div>
+            <div class="spt-line"></div>
+            <div class="spt-line">
+              <span class="spt-dexter">Dexter:</span> Apple's DCF suggests fair value
+            </div>
+            <div class="spt-line">of $198-$224/share. Current price $189...</div>
+            <div class="spt-cursor">█</div>
+          </div>
+        </div>
+        <div class="env-checklist">
+          <div class="env-title">环境配置检查</div>
+          <div class="env-item required">
+            <span class="env-status">●</span>
+            <span>LLM API Key (必填)</span>
+          </div>
+          <div class="env-item recommended">
+            <span class="env-status">●</span>
+            <span>Financial Datasets API Key (推荐)</span>
+          </div>
+          <div class="env-item optional">
+            <span class="env-status">○</span>
+            <span>Exa Search API Key (可选)</span>
+          </div>
+          <div class="env-item optional">
+            <span class="env-status">○</span>
+            <span>LangSmith Tracing (可选)</span>
+          </div>
+          <div class="env-item optional">
+            <span class="env-status">○</span>
+            <span>WhatsApp Gateway (可选)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     PHILOSOPHY
+═══════════════════════════════════════════════ -->
+<section class="philosophy-section">
+  <div class="container">
+    <div class="phil-grid">
+      <div class="phil-quote">
+        <div class="pq-mark">"</div>
+        <p>价格是你支付的，价值是你得到的。我始终先理解一件东西的真实价值，再判断它是否便宜。</p>
+        <div class="pq-attr">— Warren Buffett · Dexter 的哲学根基</div>
+      </div>
+      <div class="phil-principles">
+        <div class="pp-title">Dexter 的投资原则</div>
+        <div class="pp-grid">
+          <div class="pp-item">
+            <span class="pp-icon">🎯</span>
+            <div>
+              <strong>能力圈原则</strong>
+              <p>不分析不理解的业务</p>
+            </div>
+          </div>
+          <div class="pp-item">
+            <span class="pp-icon">🛡️</span>
+            <div>
+              <strong>安全边际</strong>
+              <p>内在价值折扣是非谈判条件</p>
+            </div>
+          </div>
+          <div class="pp-item">
+            <span class="pp-icon">🔄</span>
+            <div>
+              <strong>反向思维</strong>
+              <p>先问"什么会让它失败"</p>
+            </div>
+          </div>
+          <div class="pp-item">
+            <span class="pp-icon">📐</span>
+            <div>
+              <strong>简单优先</strong>
+              <p>说不清的论点=理解不够</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     CTA
+═══════════════════════════════════════════════ -->
+<section class="cta-section">
+  <div class="cta-bg">
+    <canvas id="ctaCanvas"></canvas>
+  </div>
+  <div class="container">
+    <div class="cta-content">
+      <h2>准备好让 Dexter 为你<br><span class="gradient-text">自主研究市场</span>了吗？</h2>
+      <p>完全开源 · MIT License · 5分钟部署</p>
+      <div class="cta-buttons">
+        <a href="https://github.com/virattt/dexter" target="_blank" class="btn-primary btn-xl">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+          Star on GitHub
+        </a>
+        <a href="#setup" class="btn-outline btn-xl">查看安装指南</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo">
+          <span class="logo-icon">⬡</span>
+          <span class="logo-text">DEXTER</span>
+          <span class="logo-badge">AI</span>
+        </div>
+        <p>自主金融研究Agent<br>基于 Buffett & Munger 投资哲学</p>
+        <div class="footer-socials">
+          <a href="https://github.com/virattt/dexter" target="_blank">GitHub</a>
+          <a href="https://discord.gg/jpGHv2XB6T" target="_blank">Discord</a>
+          <a href="https://twitter.com/virattt" target="_blank">Twitter</a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <div class="fl-col">
+          <div class="fl-title">功能</div>
+          <a href="#features">财务分析</a>
+          <a href="#features">DCF估值</a>
+          <a href="#features">股票筛选</a>
+          <a href="#features">SEC文件</a>
+        </div>
+        <div class="fl-col">
+          <div class="fl-title">集成</div>
+          <a href="#tech">OpenAI</a>
+          <a href="#tech">Anthropic</a>
+          <a href="#tech">LangChain</a>
+          <a href="#tech">Financial Datasets</a>
+        </div>
+        <div class="fl-col">
+          <div class="fl-title">资源</div>
+          <a href="#setup">快速开始</a>
+          <a href="https://github.com/virattt/dexter" target="_blank">文档</a>
+          <a href="https://discord.gg/jpGHv2XB6T" target="_blank">社区</a>
+          <a href="#demo">演示</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Dexter · MIT License · Built by virattt</span>
+      <span>⚠️ 仅供研究用途，非投资建议</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
